@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages Inbox — CampusConnect FULAFIA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-page="messages">
+
+  <div id="cc-header-slot"></div>
+
+  <main class="cc-page-main pt-3 pb-4">
+    <div class="cc-container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h1 class="h4 fw-bold mb-0">Messages</h1>
+          <p class="small text-secondary mb-0">Lite in-app chats &amp; offers with FULAFIA students — switch to WhatsApp or Call anytime</p>
+        </div>
+        <a href="explore.html" class="cc-btn cc-btn-outline cc-btn-sm">
+          <i class="bi bi-compass"></i>
+          <span>Browse Listings</span>
+        </a>
+      </div>
+
+      <!-- Split-Pane Messages Shell -->
+      <div class="cc-chat-shell" id="messages-shell">
+        <!-- Conversations List Pane -->
+        <aside class="cc-chat-list" id="messages-list-pane" aria-label="Conversations">
+          <div class="p-3 border-bottom bg-white sticky-top">
+            <span class="small fw-bold text-secondary text-uppercase" style="letter-spacing:0.04em;font-size:0.72rem;">Active Campus Chats</span>
+          </div>
+          <div id="messages-conv-list"></div>
+        </aside>
+
+        <!-- Active Thread Pane -->
+        <section class="cc-chat-thread" id="messages-thread-pane" aria-label="Active Conversation">
+          <div id="messages-thread-root" class="d-flex flex-column h-100 w-100 min-w-0"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="cc-bottom-nav-slot"></div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/listings.js"></script>
+  <script src="../assets/js/search.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

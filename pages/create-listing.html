@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish a Campus Listing — CampusConnect FULAFIA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-page="create">
+
+  <div id="cc-header-slot"></div>
+
+  <main class="cc-page-main pt-3 pb-5">
+    <div class="cc-narrow-container">
+      <div class="bg-white border rounded-4 p-3 p-sm-4 shadow-xs">
+        <div class="mb-3">
+          <span class="cc-campus-pill mb-2"><span class="cc-campus-dot"></span> FULAFIA Student Listing</span>
+          <h1 class="h4 fw-bold mb-1">What would you like to create?</h1>
+          <p class="small text-secondary mb-0">
+            Select a listing type below. Fellow FULAFIA students will discover your post and reach out directly via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Step 1: 3 Pillar Category Selector Cards -->
+        <div class="row g-2 mb-4" role="group" aria-label="Choose listing type">
+          <div class="col-12 col-sm-4">
+            <button
+              type="button"
+              class="w-100 text-start p-3 rounded-3 border bg-white js-listing-type-card"
+              data-category="services"
+              aria-pressed="true"
+            >
+              <i class="bi bi-briefcase-fill fs-4 d-block mb-1" style="color: #3730A3;"></i>
+              <span class="fw-bold d-block small text-dark">Offer a Service</span>
+              <span class="text-muted d-block" style="font-size: 0.72rem;">Design, dev, barber, hair, tutor, laundry</span>
+            </button>
+          </div>
+
+          <div class="col-12 col-sm-4">
+            <button
+              type="button"
+              class="w-100 text-start p-3 rounded-3 border bg-white js-listing-type-card"
+              data-category="marketplace"
+              aria-pressed="false"
+            >
+              <i class="bi bi-shop fs-4 d-block mb-1" style="color: #1D4ED8;"></i>
+              <span class="fw-bold d-block small text-dark">Sell an Item</span>
+              <span class="text-muted d-block" style="font-size: 0.72rem;">Brand new or fairly used gadgets, fashion, gear</span>
+            </button>
+          </div>
+
+          <div class="col-12 col-sm-4">
+            <button
+              type="button"
+              class="w-100 text-start p-3 rounded-3 border bg-white js-listing-type-card"
+              data-category="food"
+              aria-pressed="false"
+            >
+              <i class="bi bi-cup-hot-fill fs-4 d-block mb-1" style="color: #B45309;"></i>
+              <span class="fw-bold d-block small text-dark">Food &amp; Snacks</span>
+              <span class="text-muted d-block" style="font-size: 0.72rem;">Pastries, jollof, parfait, shawarma, drinks</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Dynamic Listing Form -->
+        <form id="create-listing-form" novalidate>
+          <input type="hidden" id="create-category-input" name="category" value="services">
+
+          <div class="cc-form-group">
+            <label for="create-title" class="cc-label">Listing Title <span class="text-danger">*</span></label>
+            <span id="title-hint" class="cc-field-hint">Keep it clear and searchable (at least 6 characters)</span>
+            <input
+              type="text"
+              id="create-title"
+              class="cc-input"
+              required
+              minlength="6"
+              maxlength="100"
+              aria-describedby="title-hint"
+              placeholder="e.g., Mobile App UI/UX Designer & Figma Prototyping"
+            >
+            <div class="cc-field-error">Please enter a descriptive listing title (minimum 6 characters).</div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <div class="cc-form-group">
+                <label for="create-subcategory" class="cc-label">Subcategory <span class="text-danger">*</span></label>
+                <select id="create-subcategory" class="cc-select" required></select>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <div class="cc-form-group">
+                <label for="create-price" id="create-price-label" class="cc-label">Starting Rate in Naira (₦)</label>
+                <input
+                  type="number"
+                  id="create-price"
+                  class="cc-input"
+                  min="0"
+                  step="100"
+                  placeholder="e.g., 5000 (Leave blank if negotiable)"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Condition field (Shown for Marketplace items) -->
+          <div id="create-condition-group" class="cc-form-group" style="display: none;">
+            <label for="create-condition" class="cc-label">Item Condition Tag <span class="text-danger">*</span></label>
+            <span class="cc-field-hint">This tag appears directly on your listing card so buyers know immediately</span>
+            <select id="create-condition" class="cc-select">
+              <option value="Fairly Used">Fairly Used (Second-hand, clean &amp; working)</option>
+              <option value="Like New">Like New (Barely used / mint condition)</option>
+              <option value="Brand New">Brand New (Unused / student vendor stock)</option>
+            </select>
+          </div>
+
+          <div class="cc-form-group">
+            <label for="create-location" class="cc-label">Campus / Area Location <span class="text-danger">*</span></label>
+            <select id="create-location" class="cc-select" required>
+              <option value="Permanent Site (Gandare)">Permanent Site (Gandare)</option>
+              <option value="Take-off Site (Akunza)">Take-off Site (Akunza)</option>
+              <option value="Gandu Student Lodge Area">Gandu Student Lodge Area</option>
+              <option value="Mararraba Akunza">Mararraba Akunza</option>
+              <option value="Sabon Pegi">Sabon Pegi</option>
+              <option value="Bukan Sidi">Bukan Sidi</option>
+              <option value="Millionaires Quarters">Millionaires Quarters</option>
+              <option value="Female Hostel Block A">Female Hostel Block A</option>
+              <option value="Male Hostel Block B">Male Hostel Block B</option>
+            </select>
+          </div>
+
+          <div class="cc-form-group">
+            <label for="create-description" class="cc-label">Description &amp; Details <span class="text-danger">*</span></label>
+            <span id="desc-hint" class="cc-field-hint">Include what is included, pricing tiers, or item specifications</span>
+            <textarea
+              id="create-description"
+              class="cc-textarea"
+              required
+              minlength="15"
+              aria-describedby="desc-hint"
+              placeholder="Describe your skill, service, product menu, or item condition clearly so fellow FULAFIA students know what to expect..."
+            ></textarea>
+            <div class="cc-field-error">Please write at least 15 characters describing your listing.</div>
+          </div>
+
+          <!-- Image Upload with Previews -->
+          <div class="cc-form-group">
+            <label for="create-image-input" class="cc-label">Upload Photos (Up to 4 images)</label>
+            <div class="p-3 border rounded-3 text-center bg-light">
+              <i class="bi bi-cloud-arrow-up fs-3 text-primary d-block mb-1"></i>
+              <span class="small fw-semibold d-block">Select clear photos of your work, product, or item</span>
+              <span class="text-muted d-block mb-2" style="font-size: 0.75rem;">JPG, PNG or WebP • If none selected, a clean category sample cover is used</span>
+              <input
+                type="file"
+                id="create-image-input"
+                class="form-control form-control-sm mx-auto"
+                style="max-width: 280px;"
+                accept="image/*"
+                multiple
+              >
+            </div>
+            <div id="create-image-previews" class="d-flex flex-wrap gap-2 mt-2"></div>
+          </div>
+
+          <!-- WhatsApp Contact Number -->
+          <div class="cc-form-group">
+            <label for="create-whatsapp" class="cc-label">WhatsApp Phone Number <span class="text-danger">*</span></label>
+            <span id="wa-hint" class="cc-field-hint">Students will tap "Contact on WhatsApp" to chat with this number</span>
+            <input
+              type="tel"
+              id="create-whatsapp"
+              class="cc-input"
+              required
+              pattern="[0-9+\s]{10,16}"
+              aria-describedby="wa-hint"
+              placeholder="e.g., 2348091234501 or 08091234501"
+            >
+            <div class="cc-field-error">Please enter a valid Nigerian WhatsApp phone number.</div>
+          </div>
+
+          <div class="pt-2 d-flex flex-column flex-sm-row gap-2 justify-content-end">
+            <a href="../index.html" class="cc-btn cc-btn-outline">Cancel</a>
+            <button type="submit" class="cc-btn cc-btn-primary px-4">
+              <i class="bi bi-send-check-fill"></i>
+              <span>Publish Listing</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="cc-bottom-nav-slot"></div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/listings.js"></script>
+  <script src="../assets/js/search.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,1130 @@
+/**
+ * CampusConnect — Reusable UI Components (components.css)
+ * Cards, Navigation Bars, Badges, Buttons, Modals, Toasts, Skeletons & Empty States
+ */
+
+/* ==========================================================================
+   1. TOP NAVIGATION / APP HEADER
+   ========================================================================== */
+.cc-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--cc-surface-elevated);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 62px;
+  gap: 12px;
+}
+
+.cc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  color: var(--cc-text-main);
+}
+
+.cc-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--cc-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(55, 48, 163, 0.22);
+  flex-shrink: 0;
+}
+
+.cc-campus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  border: 1px solid var(--cc-primary-border);
+  padding: 4px 10px;
+  border-radius: var(--cc-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cc-campus-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cc-success);
+  display: inline-block;
+}
+
+/* Desktop Navigation Links */
+.cc-desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.cc-desktop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: var(--cc-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cc-text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cc-desktop-link:hover {
+  background: var(--cc-surface-subtle);
+  color: var(--cc-text-main);
+}
+
+.cc-desktop-link.active {
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+}
+
+/* Header Action Icons */
+.cc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--cc-radius-sm);
+  border: 1px solid var(--cc-border);
+  background: var(--cc-surface);
+  color: var(--cc-text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.cc-icon-btn:hover {
+  background: var(--cc-surface-subtle);
+  border-color: #CBD5E1;
+}
+
+.cc-icon-btn:active {
+  transform: scale(0.96);
+}
+
+.cc-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-danger);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cc-surface);
+}
+
+.cc-badge-count:empty,
+.cc-badge-count[data-count="0"] {
+  display: none;
+}
+
+/* ==========================================================================
+   2. MOBILE FIXED BOTTOM NAVIGATION BAR
+   ========================================================================== */
+.cc-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--cc-mobile-nav-height);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--cc-border);
+  box-shadow: var(--cc-shadow-nav);
+  z-index: 1030;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding-inline: 6px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.cc-bottom-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  color: var(--cc-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  position: relative;
+  user-select: none;
+}
+
+.cc-bottom-item i {
+  font-size: 1.22rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.cc-bottom-item.active {
+  color: var(--cc-primary);
+  font-weight: 700;
+}
+
+.cc-bottom-item.active i {
+  transform: translateY(-1px);
+}
+
+/* Prominent Center Sell / Create Action */
+.cc-bottom-create-wrap {
+  display: flex;
+   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.cc-bottom-create-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--cc-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-top: -16px;
+  box-shadow: 0 8px 18px rgba(55, 48, 163, 0.32);
+  border: 3px solid var(--cc-surface);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cc-bottom-create-btn:hover,
+.cc-bottom-create-btn:focus {
+  background: var(--cc-primary-hover);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.cc-bottom-create-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--cc-primary);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   3. BUTTONS & INTERACTIVE CONTROLS
+   ========================================================================== */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--cc-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.cc-btn:active {
+  transform: scale(0.98);
+}
+
+.cc-btn-primary {
+  background: var(--cc-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(55, 48, 163, 0.2);
+}
+
+.cc-btn-primary:hover {
+  background: var(--cc-primary-hover);
+  color: #FFFFFF;
+}
+
+.cc-btn-whatsapp {
+  background: var(--cc-whatsapp);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.22);
+}
+
+.cc-btn-whatsapp:hover {
+  background: var(--cc-whatsapp-hover);
+  color: #FFFFFF;
+}
+
+.cc-btn-outline {
+  background: var(--cc-surface);
+  border-color: var(--cc-border);
+  color: var(--cc-text-main);
+}
+
+.cc-btn-outline:hover {
+  background: var(--cc-surface-subtle);
+  border-color: #CBD5E1;
+  color: var(--cc-text-main);
+}
+
+.cc-btn-soft {
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  border-color: var(--cc-primary-border);
+}
+
+.cc-btn-soft:hover {
+  background: #E0E7FF;
+  color: var(--cc-primary-hover);
+}
+
+.cc-btn-danger-soft {
+  background: var(--cc-danger-soft);
+  color: var(--cc-danger);
+}
+
+.cc-btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   4. SEARCH BAR & FILTER CHIPS
+   ========================================================================== */
+.cc-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--cc-surface);
+  border: 1.5px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 6px 8px 6px 14px;
+  box-shadow: var(--cc-shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cc-search-box:focus-within {
+  border-color: var(--cc-primary-electric);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.cc-search-icon {
+  color: var(--cc-text-muted);
+  font-size: 1.05rem;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.cc-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.9375rem;
+  color: var(--cc-text-main);
+  outline: none;
+  padding: 6px 0;
+}
+
+.cc-search-input::placeholder {
+  color: var(--cc-text-light);
+}
+
+/* Filter Chips */
+.cc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  color: var(--cc-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.cc-chip:hover {
+  border-color: #CBD5E1;
+  background: var(--cc-surface-subtle);
+  color: var(--cc-text-main);
+}
+
+.cc-chip.active {
+  background: var(--cc-primary);
+  border-color: var(--cc-primary);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   5. CATEGORY SHORTCUT CARDS
+   ========================================================================== */
+.cc-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.cc-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  box-shadow: var(--cc-shadow-xs);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cc-cat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cc-primary-border);
+  box-shadow: var(--cc-shadow-md);
+}
+
+.cc-cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.cc-cat-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin: 0 0 2px 0;
+  color: var(--cc-text-main);
+}
+
+.cc-cat-desc {
+  font-size: 0.75rem;
+  color: var(--cc-text-muted);
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   6. LISTING CARDS & PROVIDER CARDS
+   ========================================================================== */
+.cc-listing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  overflow: hidden;
+  box-shadow: var(--cc-shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  height: 100%;
+}
+
+.cc-listing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cc-shadow-md);
+  border-color: #CBD5E1;
+}
+
+.cc-card-media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  background: var(--cc-surface-subtle);
+  overflow: hidden;
+}
+
+.cc-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.cc-listing-card:hover .cc-card-media img {
+  transform: scale(1.03);
+}
+
+/* Card Top Badges & Save Button */
+.cc-card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 2;
+}
+
+.cc-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--cc-radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cc-pill-category {
+  background: rgba(15, 23, 42, 0.76);
+  color: #FFFFFF;
+}
+
+.cc-pill-condition {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--cc-text-main);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.cc-pill-fairly-used {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.cc-pill-brand-new {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.cc-pill-sold {
+  background: var(--cc-danger);
+  color: #FFFFFF;
+}
+
+.cc-save-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--cc-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cc-save-btn:hover {
+  transform: scale(1.06);
+  background: #FFFFFF;
+}
+
+.cc-save-btn.is-saved {
+  color: #E11D48;
+  background: #FFF1F2;
+  border-color: #FECDD3;
+}
+
+.cc-card-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cc-card-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.cc-card-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--cc-primary);
+  letter-spacing: -0.02em;
+}
+
+.cc-card-location {
+  font-size: 0.72rem;
+  color: var(--cc-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cc-card-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cc-text-main);
+  margin: 0 0 10px 0;
+  line-height: 1.38;
+}
+
+.cc-card-title a:hover {
+  color: var(--cc-primary-electric);
+}
+
+.cc-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--cc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-provider-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cc-avatar-xs {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--cc-border);
+}
+
+.cc-provider-meta {
+  min-width: 0;
+}
+
+.cc-provider-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cc-text-main);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-provider-dept {
+  font-size: 0.68rem;
+  color: var(--cc-text-muted);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-verified-icon {
+  color: var(--cc-verified);
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+/* Skill / Service Provider Card Variant */
+.cc-talent-card {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--cc-shadow-xs);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.cc-talent-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cc-shadow-md);
+}
+
+.cc-talent-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cc-avatar-md {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--cc-primary-soft);
+}
+
+/* ==========================================================================
+   7. VERIFICATION BADGES & STATUS PILLS
+   ========================================================================== */
+.cc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--cc-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cc-status-verified {
+  background: var(--cc-verified-soft);
+  color: var(--cc-verified);
+}
+
+.cc-status-pending {
+  background: var(--cc-warning-soft);
+  color: var(--cc-warning);
+}
+
+.cc-status-unverified {
+  background: var(--cc-surface-subtle);
+  color: var(--cc-text-secondary);
+}
+
+/* ==========================================================================
+   8. FORMS & INPUT CONTROLS
+   ========================================================================== */
+.cc-form-group {
+  margin-bottom: 18px;
+}
+
+.cc-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cc-text-main);
+  margin-bottom: 6px;
+}
+
+.cc-input,
+.cc-select,
+.cc-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--cc-radius-sm);
+  border: 1.5px solid var(--cc-border);
+  background: var(--cc-surface);
+  color: var(--cc-text-main);
+  font-size: 0.9375rem;
+  font-family: var(--cc-font-sans);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cc-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.cc-input:focus,
+.cc-select:focus,
+.cc-textarea:focus {
+  outline: none;
+  border-color: var(--cc-primary-electric);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* ==========================================================================
+   9. POPOVER TOAST NOTIFICATIONS (Modern Web Guidance: persistent-toast-notifications)
+   ========================================================================== */
+.cc-toast-stack {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  z-index: 2000;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-toast[popover] {
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 12px 16px;
+  box-shadow: var(--cc-shadow-lg);
+  margin: 0 auto;
+  max-width: 400px;
+  width: calc(100% - 32px);
+  inset: auto;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition-behavior: allow-discrete;
+}
+
+/* Mandatory polyfill + native selector rule */
+.cc-toast[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cc-toast + .cc-toast {
+  margin-top: 0.75rem;
+}
+
+.cc-toast-close {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #FFFFFF;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   10. NATIVE <dialog> MODALS & BOTTOM SHEETS
+   ========================================================================== */
+.cc-dialog {
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-lg);
+  background: var(--cc-surface);
+  color: var(--cc-text-main);
+  padding: 0;
+  max-width: 500px;
+  width: calc(100% - 24px);
+  box-shadow: var(--cc-shadow-lg);
+}
+
+.cc-dialog[open] {
+  display: block;
+  animation: ccDialogPop 0.2s ease-out;
+}
+
+@keyframes ccDialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cc-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-dialog-body {
+  padding: 20px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.cc-dialog-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--cc-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   11. SKELETON LOADERS & EMPTY STATES
+   ========================================================================== */
+.cc-skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: ccShimmer 1.4s infinite;
+  border-radius: var(--cc-radius-sm);
+}
+
+@keyframes ccShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.cc-empty-state {
+  text-align: center;
+  padding: 44px 20px;
+  background: var(--cc-surface);
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--cc-radius-lg);
+}
+
+.cc-empty-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+
+/* Notification Icons */
+.notif-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.notif-icon-emerald {
+  background: var(--cc-success-soft);
+  color: var(--cc-success);
+}
+
+.notif-icon-rose {
+  background: #FFE4E6;
+  color: #E11D48;
+}
+
+.notif-icon-indigo {
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+}
+
+.notif-icon-amber {
+  background: var(--cc-warning-soft);
+  color: var(--cc-warning);
+}
+
+/* ==========================================================================
+   12. SHOW CONTACT REVEAL BOX & LITE IN-APP CHAT
+   ========================================================================== */
+.cc-contact-reveal-box {
+  background: #F8FAFC;
+  border: 1.5px solid var(--cc-primary-border);
+  border-radius: var(--cc-radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cc-chat-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-lg);
+  overflow: hidden;
+  min-height: 460px;
+  max-width: 100%;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+@media (min-width: 768px) {
+  .cc-chat-shell {
+    grid-template-columns: 320px minmax(0, 1fr);
+    min-height: 580px;
+  }
+}
+
+.cc-chat-list {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  border-right: 1px solid var(--cc-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 600px;
+}
+
+.cc-chat-list-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--cc-border-subtle);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  text-align: left;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+.cc-chat-list-item:hover {
+  background: var(--cc-bg);
+}
+
+.cc-chat-list-item.active {
+  background: var(--cc-primary-soft);
+}
+
+.cc-chat-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--cc-border);
+}
+
+.cc-chat-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--cc-border);
+}
+
+.cc-chat-thread {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  min-height: 440px;
+}
+
+.cc-chat-messages {
+  flex: 1 1 auto;
+  padding: 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #F8FAFC;
+  min-height: 240px;
+  max-height: 360px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cc-chat-bubble {
+  max-width: 84%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  position: relative;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cc-chat-bubble-me {
+  align-self: flex-end;
+  background: var(--cc-primary);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.cc-chat-bubble-them {
+  align-self: flex-start;
+  background: #FFFFFF;
+  color: var(--cc-text-main);
+  border: 1px solid var(--cc-border);
+  border-bottom-left-radius: 4px;
+}
+
+.cc-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--cc-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  margin-bottom: 6px;
+}
+
+.cc-chat-bubble-them .cc-offer-pill {
+  background: var(--cc-warning-soft);
+  color: #92400E;
+}
+
+.cc-chat-composer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--cc-border);
+  background: #FFFFFF;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+

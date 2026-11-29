@@ -1,0 +1,308 @@
+/**
+ * CampusConnect — Core Design System & Tokens (style.css)
+ * Inspired by Airbnb, Linear & modern fintech/lifestyle products.
+ * Mobile-first native app feel for Federal University of Lafia (FULAFIA).
+ */
+
+:root {
+  /* Brand Palette — Deep Indigo & Electric Blue */
+  --cc-primary: #3730A3;
+  --cc-primary-hover: #312E81;
+  --cc-primary-electric: #4F46E5;
+  --cc-primary-soft: #EEF2FF;
+  --cc-primary-border: #C7D2FE;
+
+  /* Semantic Accents */
+  --cc-whatsapp: #16A34A;
+  --cc-whatsapp-hover: #15803D;
+  --cc-whatsapp-soft: #DCFCE7;
+  --cc-verified: #2563EB;
+  --cc-verified-soft: #DBEAFE;
+  --cc-warning: #D97706;
+  --cc-warning-soft: #FEF3C7;
+  --cc-danger: #DC2626;
+  --cc-danger-soft: #FEE2E2;
+  --cc-success: #059669;
+  --cc-success-soft: #D1FAE5;
+
+  /* Neutral Surfaces */
+  --cc-bg: #F8FAFC;
+  --cc-surface: #FFFFFF;
+  --cc-surface-subtle: #F1F5F9;
+  --cc-surface-elevated: rgba(255, 255, 255, 0.92);
+
+  /* Typography Colors */
+  --cc-text-main: #0F172A;
+  --cc-text-secondary: #475569;
+  --cc-text-muted: #64748B;
+  --cc-text-light: #94A3B8;
+
+  /* Borders & Dividers */
+  --cc-border: #E2E8F0;
+  --cc-border-subtle: #F1F5F9;
+
+  /* Shadows — Soft, layered, non-excessive */
+  --cc-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --cc-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
+  --cc-shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --cc-shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  --cc-shadow-nav: 0 -4px 20px rgba(15, 23, 42, 0.06);
+
+  /* Radii */
+  --cc-radius-xs: 8px;
+  --cc-radius-sm: 12px;
+  --cc-radius-md: 16px;
+  --cc-radius-lg: 20px;
+  --cc-radius-xl: 24px;
+  --cc-radius-pill: 9999px;
+
+  /* Layout Dimensions */
+  --cc-max-width: 1200px;
+  --cc-mobile-nav-height: 68px;
+  --cc-desktop-nav-height: 70px;
+  --cc-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base Reset & App-like Behavior */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--cc-font-sans);
+  background-color: var(--cc-bg);
+  color: var(--cc-text-main);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--cc-font-sans);
+  background-color: var(--cc-bg);
+  color: var(--cc-text-main);
+  margin: 0;
+  padding: 0;
+  padding-bottom: calc(var(--cc-mobile-nav-height) + 24px);
+  overflow-x: hidden;
+  line-height: 1.5;
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modern Web Guidance: improve-text-layout-and-legibility */
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.hero-title {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+  color: var(--cc-text-main);
+  font-weight: 700;
+}
+
+p, blockquote, li, .pretty-text {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container & Layout Shell */
+.cc-container {
+  width: 100%;
+  max-width: var(--cc-max-width);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.cc-narrow-container {
+  width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.cc-auth-container {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Page Transition Feel */
+.cc-page-main {
+  animation: ccFadeIn 0.22s ease-out;
+}
+
+@keyframes ccFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-page-main {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Modern Web Guidance: defer-rendering-heavy-content
+   Only applied to below-the-fold sections to speed up initial rendering without layout shifts */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 340px;
+}
+
+/* Modern Web Guidance: dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+/* Modern Web Guidance: validate-input-after-interaction */
+.cc-field-hint {
+  display: block;
+  color: var(--cc-text-muted);
+  font-size: 0.78rem;
+  margin-bottom: 0.35rem;
+}
+
+.cc-field-error {
+  display: none;
+  color: var(--cc-danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+.cc-input:user-invalid,
+.cc-input.user-invalid-fallback,
+.cc-select:user-invalid,
+.cc-select.user-invalid-fallback,
+.cc-textarea:user-invalid,
+.cc-textarea.user-invalid-fallback {
+  border-color: var(--cc-danger) !important;
+  background-color: #FEF2F2 !important;
+}
+
+.cc-input:user-invalid ~ .cc-field-error,
+.cc-input.user-invalid-fallback ~ .cc-field-error,
+.cc-select:user-invalid ~ .cc-field-error,
+.cc-select.user-invalid-fallback ~ .cc-field-error,
+.cc-textarea:user-invalid ~ .cc-field-error,
+.cc-textarea.user-invalid-fallback ~ .cc-field-error {
+  display: block;
+}
+
+.cc-input:user-valid,
+.cc-input.user-valid-fallback {
+  border-color: var(--cc-success);
+}
+
+/* Typography & Section Headers */
+.cc-section {
+  margin-top: 28px;
+}
+
+.cc-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cc-section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--cc-text-main);
+  letter-spacing: -0.02em;
+}
+
+.cc-section-subtitle {
+  font-size: 0.8125rem;
+  color: var(--cc-text-muted);
+  margin: 2px 0 0 0;
+}
+
+.cc-section-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cc-primary-electric);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+
+.cc-section-link:hover {
+  color: var(--cc-primary);
+}
+
+/* Horizontal Scroll Rows (App-like carousels) */
+.cc-hscroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.cc-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cc-hscroll > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* Utility Helpers */
+.text-naira {
+  font-feature-settings: "tnum" on, "lnum" on;
+  font-weight: 700;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+

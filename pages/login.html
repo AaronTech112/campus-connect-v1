@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome &amp; Sign In — CampusConnect FULAFIA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-page="login">
+
+  <div id="cc-header-slot"></div>
+
+  <main class="cc-page-main py-4">
+    <div class="cc-auth-container">
+      <!-- Welcome / Value Prop Banner -->
+      <div class="p-4 rounded-4 mb-3 text-white" style="background: #3730A3;">
+        <div class="d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill mb-2" style="background: rgba(255,255,255,0.16); font-size: 0.72rem; font-weight: 700;">
+          <i class="bi bi-stars"></i>
+          <span>FULAFIA Student Community</span>
+        </div>
+        <h1 class="h4 fw-bold text-white mb-1">Welcome to CampusConnect</h1>
+        <p class="small mb-0" style="color: rgba(255,255,255,0.84);">
+          Discover verified student skills, services, products, and fairly used hostel items at Federal University of Lafia.
+        </p>
+      </div>
+
+      <!-- Sign In Card -->
+      <div class="bg-white border rounded-4 p-4 shadow-xs">
+        <h2 class="h5 fw-bold mb-1">Sign in to your student account</h2>
+        <p class="small text-secondary mb-3">Enter your student email or matric number to continue.</p>
+
+        <form id="auth-login-form" novalidate>
+          <div class="cc-form-group">
+            <label for="login-email" class="cc-label">Student Email</label>
+            <span id="login-email-hint" class="cc-field-hint">Format: name@student.fulafia.edu.ng or personal email</span>
+            <input
+              type="email"
+              id="login-email"
+              class="cc-input"
+              required
+              autocomplete="email"
+              aria-describedby="login-email-hint"
+              value="tunde.adeyemi@student.fulafia.edu.ng"
+              placeholder="you@student.fulafia.edu.ng"
+            >
+            <div class="cc-field-error">Please enter a valid email address.</div>
+          </div>
+
+          <div class="cc-form-group">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <label for="login-password" class="cc-label mb-0">Password</label>
+              <a href="verification.html" class="small text-primary fw-semibold" style="font-size: 0.78rem;">Need help?</a>
+            </div>
+            <input
+              type="password"
+              id="login-password"
+              class="cc-input"
+              required
+              minlength="6"
+              autocomplete="current-password"
+              value="fulafia2026"
+              placeholder="Enter your password"
+            >
+            <div class="cc-field-error">Password must be at least 6 characters.</div>
+          </div>
+
+          <button type="submit" class="cc-btn cc-btn-primary w-100 mt-1">
+            <span>Sign In to CampusConnect</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="mt-3 pt-3 border-top text-center small">
+          <span class="text-secondary">New to CampusConnect FULAFIA?</span>
+          <a href="register.html" class="fw-bold text-primary ms-1">Create Student Account</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cc-bottom-nav-slot"></div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/listings.js"></script>
+  <script src="../assets/js/search.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
+

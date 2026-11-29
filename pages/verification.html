@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student ID Verification — CampusConnect FULAFIA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-page="verification">
+
+  <div id="cc-header-slot"></div>
+
+  <main class="cc-page-main pt-3 pb-5">
+    <div class="cc-narrow-container">
+      <!-- Interactive Prototype State Switcher -->
+      <div class="p-3 rounded-4 border bg-white mb-3 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2">
+        <div>
+          <span class="small fw-bold text-dark d-block">Prototype Verification State Switcher</span>
+          <span class="text-muted" style="font-size: 0.75rem;">Preview all 3 verification states for your student account:</span>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          <button type="button" class="cc-chip js-sim-verify-state" data-state="unverified">Not Verified</button>
+          <button type="button" class="cc-chip js-sim-verify-state" data-state="pending">Pending</button>
+          <button type="button" class="cc-chip js-sim-verify-state active" data-state="verified">Verified</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Status Banner -->
+      <div id="verification-status-banner" class="mb-3"></div>
+
+      <!-- Student ID Verification Submission Form -->
+      <div class="bg-white border rounded-4 p-3 p-sm-4 shadow-xs">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <h1 class="h5 fw-bold mb-0">Submit FULAFIA Student Verification</h1>
+          <span class="badge rounded-pill text-bg-light border text-secondary">Takes up to 24 hours</span>
+        </div>
+
+        <p class="small text-secondary mb-3">
+          To keep CampusConnect exclusively for Federal University of Lafia students, our team manually reviews student credentials within <strong>24 hours</strong>.
+        </p>
+
+        <form id="student-verification-form">
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <div class="cc-form-group">
+                <label for="verify-matric" class="cc-label">Matric / JAMB Registration Number <span class="text-danger">*</span></label>
+                <input type="text" id="verify-matric" class="cc-input" value="FUL/SCI/22/1048" required>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <div class="cc-form-group">
+                <label for="verify-doctype" class="cc-label">Verification Document Type <span class="text-danger">*</span></label>
+                <select id="verify-doctype" class="cc-select" required>
+                  <option value="Student ID Card">FULAFIA Student ID Card</option>
+                  <option value="Course Registration Form">Signed Course Registration Form</option>
+                  <option value="Library ID Card">University Library ID Card</option>
+                  <option value="Admission Letter + Fee Receipt">Admission Letter + School Fees Receipt</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="cc-form-group">
+            <label for="verify-id-upload" class="cc-label">Upload Clear Photo of Student ID / Document <span class="text-danger">*</span></label>
+            <div class="p-4 border rounded-4 text-center bg-light">
+              <i class="bi bi-person-vcard fs-2 text-primary d-block mb-1"></i>
+              <span class="small fw-semibold d-block">Upload front of your FULAFIA ID card or Course Form</span>
+              <span class="text-muted d-block mb-2" style="font-size: 0.75rem;">Ensure your Full Name, Department, and Matric Number are clearly visible</span>
+              <input
+                type="file"
+                id="verify-id-upload"
+                class="form-control form-control-sm mx-auto"
+                style="max-width: 280px;"
+                accept="image/*"
+              >
+              <div id="verify-id-preview"></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-3 mb-3 small text-secondary" style="background: var(--cc-surface-subtle);">
+            <i class="bi bi-lock-fill text-primary me-1"></i>
+            <strong>Privacy Guarantee:</strong> Your ID card is never shown publicly on your profile or listings. It is strictly used by CampusConnect FULAFIA moderators to award your blue verification badge.
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <a href="profile.html" class="cc-btn cc-btn-outline">Back to Profile</a>
+            <button type="submit" class="cc-btn cc-btn-primary px-4">
+              <i class="bi bi-shield-check"></i>
+              <span>Submit for Verification</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="cc-bottom-nav-slot"></div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/listings.js"></script>
+  <script src="../assets/js/search.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
+

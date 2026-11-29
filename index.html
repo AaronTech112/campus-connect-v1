@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Discover Student Skills, Services, Products & Marketplace at FULAFIA</title>
+  <meta name="description" content="Student-exclusive campus discovery platform for Federal University of Lafia (FULAFIA). Connect with student freelancers, services, businesses, and fairly used marketplace items.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- CampusConnect Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="home">
+
+  <!-- Shared App Header -->
+  <div id="cc-header-slot"></div>
+
+  <main class="cc-page-main">
+    <!-- Hero Greeting & Search Section -->
+    <section class="pt-3 pt-lg-4 pb-2">
+      <div class="cc-container">
+        <div class="p-3 p-sm-4 rounded-4 bg-white border shadow-xs">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+            <div class="d-inline-flex align-items-center gap-2 small fw-semibold text-secondary">
+              <i class="bi bi-geo-alt-fill text-primary"></i>
+              <span>Federal University of Lafia (FULAFIA)</span>
+              <span class="text-muted">•</span>
+              <span class="text-success fw-bold">Verified Campus Network</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <a href="pages/verification.html" class="cc-status-badge cc-status-verified text-decoration-none">
+                <i class="bi bi-patch-check-fill"></i>
+                <span>Verified Student</span>
+              </a>
+            </div>
+          </div>
+
+          <h1 class="h3 fw-bold mb-1 hero-title">
+            Hi <span id="home-greeting-name">Tunde</span>, discover trusted students on campus
+          </h1>
+          <p class="text-secondary small mb-3">
+            Find skilled freelancers, book campus services, order from student businesses, or buy fairly used hostel items — and chat directly on WhatsApp.
+          </p>
+
+          <!-- Prominent Search Bar -->
+          <form id="home-search-form" action="pages/explore.html" method="get" class="mb-3" role="search">
+            <div class="cc-search-box">
+              <i class="bi bi-search cc-search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="home-search-input"
+                name="q"
+                class="cc-search-input"
+                placeholder="What are you looking for?"
+                aria-label="What are you looking for?"
+                autocomplete="off"
+              >
+              <button type="submit" class="cc-btn cc-btn-primary cc-btn-sm px-3">
+                <span>Search</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Popular Campus Searches -->
+          <div class="cc-hscroll align-items-center">
+            <span class="small text-muted fw-semibold me-1">Popular:</span>
+            <a href="pages/explore.html?q=UI%2FUX+designer" class="cc-chip">UI/UX designer</a>
+            <a href="pages/explore.html?q=Barber" class="cc-chip">Barber</a>
+            <a href="pages/explore.html?q=Pastries" class="cc-chip">Pastries</a>
+            <a href="pages/explore.html?q=Laptop" class="cc-chip">Laptop</a>
+            <a href="pages/explore.html?q=Photographer" class="cc-chip">Photographer</a>
+            <a href="pages/explore.html?q=Graphic+designer" class="cc-chip">Graphic designer</a>
+            <a href="pages/explore.html?q=Laundry" class="cc-chip">Laundry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Primary Category Pillars -->
+    <section class="cc-section mt-3">
+      <div class="cc-container">
+        <div class="cc-section-header">
+          <div>
+            <h2 class="cc-section-title">Browse by Category</h2>
+            <p class="cc-section-subtitle">Services, Marketplace &amp; Food across Permanent Site, Akunza &amp; Gandu</p>
+          </div>
+          <a href="pages/explore.html" class="cc-section-link">
+            <span>Explore all</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="cc-category-grid">
+          <a href="pages/services.html" class="cc-cat-card">
+            <span class="cc-cat-icon" style="background: #EEF2FF; color: #3730A3;">
+              <i class="bi bi-briefcase-fill"></i>
+            </span>
+            <div>
+              <h3 class="cc-cat-title">Services</h3>
+              <p class="cc-cat-desc d-none d-sm-block">Designers, devs, barbers, hair, tutors &amp; laundry</p>
+            </div>
+          </a>
+
+          <a href="pages/marketplace.html" class="cc-cat-card">
+            <span class="cc-cat-icon" style="background: #EFF6FF; color: #1D4ED8;">
+              <i class="bi bi-shop"></i>
+            </span>
+            <div>
+              <h3 class="cc-cat-title">Marketplace</h3>
+              <p class="cc-cat-desc d-none d-sm-block">New &amp; fairly used laptops, phones, fashion &amp; gear</p>
+            </div>
+          </a>
+
+          <a href="pages/food.html" class="cc-cat-card">
+            <span class="cc-cat-icon" style="background: #FFFBEB; color: #B45309;">
+              <i class="bi bi-cup-hot-fill"></i>
+            </span>
+            <div>
+              <h3 class="cc-cat-title">Food &amp; Snacks</h3>
+              <p class="cc-cat-desc d-none d-sm-block">Pastries, meatpies, parfait, meals &amp; drinks</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="cc-section">
+      <div class="cc-container">
+        <div class="cc-section-header">
+          <div>
+            <h2 class="cc-section-title">Featured on FULAFIA Campus</h2>
+            <p class="cc-section-subtitle">Top-rated listings from verified students this week</p>
+          </div>
+          <a href="pages/explore.html" class="cc-section-link">
+            <span>See all</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="home-featured-list" class="cc-hscroll cc-desktop-grid-4"></div>
+      </div>
+    </section>
+
+    <!-- Popular Services & Talent Around Campus -->
+    <section class="cc-section deferred-section">
+      <div class="cc-container">
+        <div class="cc-section-header">
+          <div>
+            <h2 class="cc-section-title">Popular Services &amp; Student Talent</h2>
+            <p class="cc-section-subtitle">Hire verified student designers, barbers, hairstylists, tutors &amp; photographers</p>
+          </div>
+          <a href="pages/services.html" class="cc-section-link">
+            <span>All services</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="home-popular-services" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- Fresh Food & Snacks on Campus -->
+    <section class="cc-section deferred-section">
+      <div class="cc-container">
+        <div class="cc-section-header">
+          <div>
+            <h2 class="cc-section-title">Fresh Food &amp; Snacks on Campus</h2>
+            <p class="cc-section-subtitle">Warm pastries, smoky jollof, parfait, shawarma &amp; chilled drinks from student kitchens</p>
+          </div>
+          <a href="pages/food.html" class="cc-section-link">
+            <span>Browse food</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="home-food-snacks" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- Marketplace — Brand New & Fairly Used Items -->
+    <section class="cc-section deferred-section">
+      <div class="cc-container">
+        <div class="cc-section-header">
+          <div>
+            <h2 class="cc-section-title">Marketplace — New &amp; Fairly Used</h2>
+            <p class="cc-section-subtitle">Laptops, phones, streetwear fashion, calculators &amp; hostel gear with clear condition tags</p>
+          </div>
+          <a href="pages/marketplace.html" class="cc-section-link">
+            <span>Open Marketplace</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="home-marketplace-items" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- Recently Added Across Campus -->
+    <section class="cc-section deferred-section">
+      <div class="cc-container">
+        <div class="cc-section-header">
+          <div>
+            <h2 class="cc-section-title">Recently Added Listings</h2>
+            <p class="cc-section-subtitle">Latest skills, services, products &amp; items posted at FULAFIA</p>
+          </div>
+          <a href="pages/explore.html?sort=newest" class="cc-section-link">
+            <span>View newest</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="home-recent-listings" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- Sell / Offer CTA Banner & Quick Platform Links -->
+    <section class="cc-section deferred-section mb-4">
+      <div class="cc-container">
+        <div class="p-4 rounded-4 border bg-white d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+          <div>
+            <span class="cc-campus-pill mb-2">Zero Commission • Direct WhatsApp Chat</span>
+            <h2 class="h5 fw-bold mb-1">Have a skill, student business, or item to sell at FULAFIA?</h2>
+            <p class="small text-secondary mb-0">
+              Publish your listing in under 60 seconds and start receiving direct WhatsApp inquiries from students across campus.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="pages/create-listing.html" class="cc-btn cc-btn-primary">
+              <i class="bi bi-plus-circle"></i>
+              <span>Create a Listing</span>
+            </a>
+            <a href="pages/admin.html" class="cc-btn cc-btn-outline">
+              <i class="bi bi-shield-lock"></i>
+              <span>Admin Panel</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Prototype Quick Access Footer -->
+        <footer class="mt-4 pt-3 border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small text-muted">
+          <div>
+            <strong>CampusConnect FULAFIA</strong> • Built for Federal University of Lafia students
+          </div>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="pages/login.html" class="text-secondary">Login / Welcome</a>
+            <a href="pages/register.html" class="text-secondary">Register</a>
+            <a href="pages/verification.html" class="text-secondary">Student Verification</a>
+            <a href="pages/notifications.html" class="text-secondary">Notifications</a>
+            <a href="pages/admin.html" class="text-secondary">Admin Review</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Mobile Bottom Navigation -->
+  <div id="cc-bottom-nav-slot"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/listings.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
